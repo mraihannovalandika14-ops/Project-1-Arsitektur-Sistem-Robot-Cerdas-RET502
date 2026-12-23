@@ -1,0 +1,465 @@
+<?xml version="1.0" ?>
+<!-- Arena KKI darat 4.0 x 4.0 m (pusat 0,0). Grid 0.8 m: kolom A..E = x(-1.6..1.6), baris 1..5 = y(-1.6..1.6).
+     Robot spawn di E1 (1.50,-1.60) menghadap UTARA. Rute berlawanan arah jarum jam seperti gambar acuan KKI:
+       klaster 1: naik kolom E (3 gerbang) -> klaster 2: belok kiri di atas C5-D5 (4 gerbang)
+       -> klaster 3: turun sisi kiri (3 gerbang) -> jalur bawah lewat SELA antara balok biru (utara) dan balok teal (selatan)
+       -> lurus ke bola biru docking di E1 (segaris dengan jalur).
+     Bola MERAH = sisi dalam, bola HIJAU = sisi luar (sama dengan peta KKI).
+     FILE INI DIHASILKAN; daftar gerbang identik dengan tabel kGates di autonomous_navigator.cpp -->
+<sdf version="1.9">
+  <world name="kki_field">
+    <physics name="2ms" type="ignored">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <scene>
+      <ambient>0.55 0.55 0.55 1</ambient>
+      <background>0.85 0.85 0.85 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.3 0.2 -0.9</direction>
+    </light>
+
+    <!-- Lantai abu-abu netral (saturasi ~0 agar tidak terdeteksi HSV) -->
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision"><geometry><plane><normal>0 0 1</normal><size>12 12</size></plane></geometry></collision>
+        <visual name="visual"><geometry><plane><normal>0 0 1</normal><size>12 12</size></plane></geometry>
+          <material><ambient>0.72 0.72 0.72 1</ambient><diffuse>0.72 0.72 0.72 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grass_stripe_0">
+      <static>true</static>
+      <pose>-1.800 0.000 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.4 4.0 0.002</size></box></geometry>
+          <material><ambient>0.5 0.66 0.47 1</ambient><diffuse>0.5 0.66 0.47 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grass_stripe_1">
+      <static>true</static>
+      <pose>-1.400 0.000 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.4 4.0 0.002</size></box></geometry>
+          <material><ambient>0.43 0.57 0.4 1</ambient><diffuse>0.43 0.57 0.4 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grass_stripe_2">
+      <static>true</static>
+      <pose>-1.000 0.000 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.4 4.0 0.002</size></box></geometry>
+          <material><ambient>0.5 0.66 0.47 1</ambient><diffuse>0.5 0.66 0.47 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grass_stripe_3">
+      <static>true</static>
+      <pose>-0.600 0.000 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.4 4.0 0.002</size></box></geometry>
+          <material><ambient>0.43 0.57 0.4 1</ambient><diffuse>0.43 0.57 0.4 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grass_stripe_4">
+      <static>true</static>
+      <pose>-0.200 0.000 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.4 4.0 0.002</size></box></geometry>
+          <material><ambient>0.5 0.66 0.47 1</ambient><diffuse>0.5 0.66 0.47 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grass_stripe_5">
+      <static>true</static>
+      <pose>0.200 0.000 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.4 4.0 0.002</size></box></geometry>
+          <material><ambient>0.43 0.57 0.4 1</ambient><diffuse>0.43 0.57 0.4 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grass_stripe_6">
+      <static>true</static>
+      <pose>0.600 0.000 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.4 4.0 0.002</size></box></geometry>
+          <material><ambient>0.5 0.66 0.47 1</ambient><diffuse>0.5 0.66 0.47 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grass_stripe_7">
+      <static>true</static>
+      <pose>1.000 0.000 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.4 4.0 0.002</size></box></geometry>
+          <material><ambient>0.43 0.57 0.4 1</ambient><diffuse>0.43 0.57 0.4 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grass_stripe_8">
+      <static>true</static>
+      <pose>1.400 0.000 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.4 4.0 0.002</size></box></geometry>
+          <material><ambient>0.5 0.66 0.47 1</ambient><diffuse>0.5 0.66 0.47 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grass_stripe_9">
+      <static>true</static>
+      <pose>1.800 0.000 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.4 4.0 0.002</size></box></geometry>
+          <material><ambient>0.43 0.57 0.4 1</ambient><diffuse>0.43 0.57 0.4 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grid_x_-1.2">
+      <static>true</static>
+      <pose>-1.200 0.000 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.012 4.0 0.002</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grid_y_-1.2">
+      <static>true</static>
+      <pose>0.000 -1.200 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>4.0 0.012 0.002</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grid_x_-0.4">
+      <static>true</static>
+      <pose>-0.400 0.000 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.012 4.0 0.002</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grid_y_-0.4">
+      <static>true</static>
+      <pose>0.000 -0.400 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>4.0 0.012 0.002</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grid_x_0.4">
+      <static>true</static>
+      <pose>0.400 0.000 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.012 4.0 0.002</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grid_y_0.4">
+      <static>true</static>
+      <pose>0.000 0.400 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>4.0 0.012 0.002</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grid_x_1.2">
+      <static>true</static>
+      <pose>1.200 0.000 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.012 4.0 0.002</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="grid_y_1.2">
+      <static>true</static>
+      <pose>0.000 1.200 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>4.0 0.012 0.002</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="pitch_line_x_-1">
+      <static>true</static>
+      <pose>-1.970 0.000 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.04 3.94 0.002</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="pitch_line_y_-1">
+      <static>true</static>
+      <pose>0.000 -1.970 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>3.94 0.04 0.002</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="pitch_line_x_1">
+      <static>true</static>
+      <pose>1.970 0.000 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.04 3.94 0.002</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="pitch_line_y_1">
+      <static>true</static>
+      <pose>0.000 1.970 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>3.94 0.04 0.002</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0.000 2.025 0.150 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>4.1 0.05 0.3</size></box></geometry>
+          <material><ambient>0.85 0.85 0.85 1</ambient><diffuse>0.85 0.85 0.85 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="collision"><geometry><box><size>4.1 0.05 0.3</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0.000 -2.025 0.150 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>4.1 0.05 0.3</size></box></geometry>
+          <material><ambient>0.85 0.85 0.85 1</ambient><diffuse>0.85 0.85 0.85 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="collision"><geometry><box><size>4.1 0.05 0.3</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="wall_east">
+      <static>true</static>
+      <pose>2.025 0.000 0.150 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.05 4.0 0.3</size></box></geometry>
+          <material><ambient>0.85 0.85 0.85 1</ambient><diffuse>0.85 0.85 0.85 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="collision"><geometry><box><size>0.05 4.0 0.3</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-2.025 0.000 0.150 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.05 4.0 0.3</size></box></geometry>
+          <material><ambient>0.85 0.85 0.85 1</ambient><diffuse>0.85 0.85 0.85 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="collision"><geometry><box><size>0.05 4.0 0.3</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="gate01_red">
+      <static>true</static>
+      <pose>1.272 -0.521 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.9 0.05 0.05 1</ambient><diffuse>0.9 0.05 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate01_green">
+      <static>true</static>
+      <pose>1.828 -0.579 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.05 0.8 0.1 1</ambient><diffuse>0.05 0.8 0.1 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate02_red">
+      <static>true</static>
+      <pose>1.140 0.060 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.9 0.05 0.05 1</ambient><diffuse>0.9 0.05 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate02_green">
+      <static>true</static>
+      <pose>1.700 0.040 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.05 0.8 0.1 1</ambient><diffuse>0.05 0.8 0.1 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate03_red">
+      <static>true</static>
+      <pose>1.272 0.679 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.9 0.05 0.05 1</ambient><diffuse>0.9 0.05 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate03_green">
+      <static>true</static>
+      <pose>1.828 0.621 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.05 0.8 0.1 1</ambient><diffuse>0.05 0.8 0.1 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate04_red">
+      <static>true</static>
+      <pose>1.050 1.120 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.9 0.05 0.05 1</ambient><diffuse>0.9 0.05 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate04_green">
+      <static>true</static>
+      <pose>1.050 1.680 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.05 0.8 0.1 1</ambient><diffuse>0.05 0.8 0.1 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate05_red">
+      <static>true</static>
+      <pose>0.500 1.120 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.9 0.05 0.05 1</ambient><diffuse>0.9 0.05 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate05_green">
+      <static>true</static>
+      <pose>0.500 1.680 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.05 0.8 0.1 1</ambient><diffuse>0.05 0.8 0.1 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate06_red">
+      <static>true</static>
+      <pose>-0.050 1.120 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.9 0.05 0.05 1</ambient><diffuse>0.9 0.05 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate06_green">
+      <static>true</static>
+      <pose>-0.050 1.680 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.05 0.8 0.1 1</ambient><diffuse>0.05 0.8 0.1 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate07_red">
+      <static>true</static>
+      <pose>-0.600 1.120 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.9 0.05 0.05 1</ambient><diffuse>0.9 0.05 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate07_green">
+      <static>true</static>
+      <pose>-0.600 1.680 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.05 0.8 0.1 1</ambient><diffuse>0.05 0.8 0.1 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate08_red">
+      <static>true</static>
+      <pose>-0.873 0.661 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.9 0.05 0.05 1</ambient><diffuse>0.9 0.05 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate08_green">
+      <static>true</static>
+      <pose>-1.427 0.739 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.05 0.8 0.1 1</ambient><diffuse>0.05 0.8 0.1 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate09_red">
+      <static>true</static>
+      <pose>-1.071 0.080 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.9 0.05 0.05 1</ambient><diffuse>0.9 0.05 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate09_green">
+      <static>true</static>
+      <pose>-1.629 0.120 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.05 0.8 0.1 1</ambient><diffuse>0.05 0.8 0.1 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate10_red">
+      <static>true</static>
+      <pose>-1.120 -0.490 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.9 0.05 0.05 1</ambient><diffuse>0.9 0.05 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="gate10_green">
+      <static>true</static>
+      <pose>-1.680 -0.510 0.050 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.05 0.8 0.1 1</ambient><diffuse>0.05 0.8 0.1 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision>
+      </link>
+    </model>
+    <model name="block_blue_surface">
+      <static>true</static>
+      <pose>-0.950 -0.850 0.100 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.2 0.2 0.2</size></box></geometry>
+          <material><ambient>0.1 0.1 0.85 1</ambient><diffuse>0.1 0.1 0.85 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="collision"><geometry><box><size>0.2 0.2 0.2</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="block_teal_underwater">
+      <static>true</static>
+      <pose>-0.550 -1.750 0.100 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.2 0.2 0.2</size></box></geometry>
+          <material><ambient>0.0 0.6 0.55 1</ambient><diffuse>0.0 0.6 0.55 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="collision"><geometry><box><size>0.2 0.2 0.2</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="dock_ball_blue">
+      <static>true</static>
+      <pose>1.850 -1.300 0.080 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><sphere><radius>0.08</radius></sphere></geometry>
+          <material><ambient>0.0 0.45 1.0 1</ambient><diffuse>0.0 0.45 1.0 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="collision"><geometry><sphere><radius>0.08</radius></sphere></geometry></collision>
+      </link>
+    </model>
+  </world>
+</sdf>
